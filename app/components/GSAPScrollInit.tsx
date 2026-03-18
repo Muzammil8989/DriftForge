@@ -11,18 +11,16 @@ export default function GSAPScrollInit() {
     const panels = gsap.utils.toArray<HTMLElement>(".gsap-panel");
     if (panels.length === 0) return;
 
-    // Sticky positioning — each panel sticks to the top when reached,
-    // later panels get higher z-index so they slide over earlier ones
+    // Sticky stack — each panel covers the one before it
     gsap.set(panels, {
       position: "sticky",
       top: 0,
       zIndex: (i: number) => i + 1,
     });
 
-    // Each panel (except first) slides up from below as you scroll into it
+    // Slide each panel up from below as it enters the viewport
     panels.forEach((panel, i) => {
       if (i === 0) return;
-
       gsap.from(panel, {
         yPercent: 100,
         ease: "none",
@@ -35,9 +33,11 @@ export default function GSAPScrollInit() {
       });
     });
 
-    ScrollTrigger.refresh();
+    // Small delay so sticky heights are settled before refresh
+    const id = setTimeout(() => ScrollTrigger.refresh(), 100);
 
     return () => {
+      clearTimeout(id);
       ScrollTrigger.getAll().forEach((t) => t.kill());
       gsap.set(panels, { clearProps: "all" });
     };

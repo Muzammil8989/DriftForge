@@ -61,7 +61,7 @@ export default function GallerySection() {
             opacity: 1, y: 0, scale: 1,
             duration: 0.65, stagger: 0.12, ease: "power2.out",
             delay: ci * 0.1,
-            scrollTrigger: { trigger: sectionRef.current, start: "top 70%", once: true },
+            scrollTrigger: { trigger: sectionRef.current, start: "top top", once: true },
           }
         );
       });
@@ -71,7 +71,7 @@ export default function GallerySection() {
         { opacity: 0, y: 20 },
         {
           opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: "power2.out",
-          scrollTrigger: { trigger: sectionRef.current, start: "top 70%", once: true },
+          scrollTrigger: { trigger: sectionRef.current, start: "top top", once: true },
         }
       );
     }, sectionRef);
@@ -103,14 +103,11 @@ export default function GallerySection() {
       </div>
 
       {/* Masonry — explicit calc height so every image cell gets a real pixel height */}
-      <div
-        className="px-8 md:px-12 pb-6 flex gap-3"
-        style={{ height: "calc(100vh - 165px)" }}
-      >
+      <div className="px-4 sm:px-8 md:px-12 pb-4 md:pb-6 flex gap-2 md:gap-3 h-[calc(100vh-130px)] md:h-[calc(100vh-165px)]">
         {columns.map((col, ci) => (
           <div
             key={ci}
-            className={`gallery-col flex-1 h-full flex flex-col gap-3 ${ci === 2 ? "hidden md:flex" : ""}`}
+            className={`gallery-col flex-1 h-full flex flex-col gap-2 md:gap-3 ${ci === 2 ? "hidden md:flex" : ""}`}
           >
             {col.map((img, ii) => (
               <ImageCard key={img.src} {...img} index={ci * 2 + ii} />
