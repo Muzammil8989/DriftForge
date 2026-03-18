@@ -1,5 +1,8 @@
 import CarModelWrapper from "./components/CarModelWrapper";
 import LineupSection from "./components/LineupSection";
+import PerformanceSection from "./components/PerformanceSection";
+import GallerySection from "./components/GallerySection";
+import ContactSection from "./components/ContactSection";
 import GSAPScrollInit from "./components/GSAPScrollInit";
 
 export default function Home() {
@@ -66,31 +69,13 @@ export default function Home() {
       <LineupSection />
 
       {/* Performance */}
-      <section id="performance" className="gsap-panel relative h-screen flex items-center justify-center overflow-hidden bg-black">
-        <div className="text-center px-6">
-          <p className="text-orange-500 text-xs tracking-[0.4em] uppercase mb-4">02 — Performance</p>
-          <h2 className="font-display text-6xl md:text-8xl text-white uppercase leading-none mb-6">Raw Power</h2>
-          <p className="text-white/50 text-xl">0 to 60 in under 3 seconds.</p>
-        </div>
-      </section>
+      <PerformanceSection />
 
       {/* Gallery */}
-      <section id="gallery" className="gsap-panel relative h-screen flex items-center justify-center overflow-hidden bg-black">
-        <div className="text-center px-6">
-          <p className="text-orange-500 text-xs tracking-[0.4em] uppercase mb-4">03 — Gallery</p>
-          <h2 className="font-display text-6xl md:text-8xl text-white uppercase leading-none mb-6">Built Different</h2>
-          <p className="text-white/50 text-xl">Every angle tells a story.</p>
-        </div>
-      </section>
+      <GallerySection />
 
       {/* Contact */}
-      <section id="contact" className="gsap-panel relative h-screen flex items-center justify-center overflow-hidden bg-black">
-        <div className="text-center px-6">
-          <p className="text-orange-500 text-xs tracking-[0.4em] uppercase mb-4">04 — Contact</p>
-          <h2 className="font-display text-6xl md:text-8xl text-white uppercase leading-none mb-6">Let&apos;s Talk</h2>
-          <p className="text-white/50 text-xl">Your dream build starts here.</p>
-        </div>
-      </section>
+      <ContactSection />
     </main>
   );
 }
