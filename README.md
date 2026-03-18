@@ -109,8 +109,3 @@ drift-forge/
 | Text primary | `#ffffff` |
 | Text muted | `white/40` |
 
----
-
-## License
-
-MIT © [Muzammil](https://github.com/Muzammil8989)
