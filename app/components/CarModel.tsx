@@ -13,13 +13,13 @@ function Car() {
     if (ref.current) ref.current.rotation.y += delta * 0.4;
   });
 
-  return <primitive ref={ref} object={scene} scale={1.0} position={[0, 0, 0]} />;
+  return <primitive ref={ref} object={scene} scale={0.7} position={[0, 0, 0]} />;
 }
 
 export default function CarModel() {
   return (
     <Canvas
-      camera={{ position: [0, 0.5, 12], fov: 45 }}
+      camera={{ position: [0, 0.5, 6.5], fov: 45 }}
       gl={{ alpha: true }}
       style={{ background: "transparent", width: "100%", height: "100%" }}
     >
