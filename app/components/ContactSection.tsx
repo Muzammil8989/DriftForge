@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { usePanelVisible } from "./ScrollStackSection";
 
 const contactInfo = [
   {
@@ -38,11 +36,13 @@ const inputClass =
   "w-full bg-white/4 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-orange-500/60 transition-all duration-200";
 
 export default function ContactSection() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const inView = usePanelVisible();
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", model: "", message: "" });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -51,45 +51,44 @@ export default function ContactSection() {
     setSubmitted(true);
   };
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".contact-fade", { opacity: 0, y: 28 }, {
-        opacity: 1, y: 0, duration: 0.65, stagger: 0.08, ease: "power2.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top top", once: true },
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
+  const fade = (delay: number) => ({
+    initial: { opacity: 0, y: 28 },
+    animate: inView ? { opacity: 1, y: 0 } : {},
+    transition: { duration: 0.65, ease: "easeOut" as const, delay },
+  });
 
   return (
     <section
       id="contact"
-      ref={sectionRef}
-      className="gsap-panel relative h-screen flex flex-col justify-center overflow-hidden bg-black"
+      className="relative h-screen flex flex-col justify-center overflow-hidden bg-black"
     >
       <div className="absolute left-0 bottom-0 w-[500px] h-[400px] rounded-full bg-orange-500/5 blur-[120px] pointer-events-none" />
       <div className="absolute right-0 top-1/4 w-[300px] h-[300px] rounded-full bg-orange-500/4 blur-[80px] pointer-events-none" />
 
-      {/* NO overflow wrapper — content fits in h-screen at all sizes */}
       <div className="mx-auto w-full max-w-7xl px-6 md:px-12 pt-20 md:pt-0 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-start md:items-center">
 
-        {/* ── Left ── */}
+        {/* Left */}
         <div className="flex flex-col gap-3 md:gap-5">
-          <div className="contact-fade flex items-center gap-3">
+          <motion.div className="flex items-center gap-3" {...fade(0)}>
             <span className="h-px w-8 bg-orange-500" />
             <p className="text-orange-500 text-xs tracking-[0.35em] uppercase">04 — Contact</p>
-          </div>
+          </motion.div>
 
-          <h2 className="contact-fade font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase leading-[0.9]">
+          <motion.h2
+            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase leading-[0.9]"
+            {...fade(0.07)}
+          >
             Let&apos;s<br />Talk
-          </h2>
+          </motion.h2>
 
-          <p className="contact-fade hidden sm:block text-white/40 text-sm leading-relaxed max-w-sm">
+          <motion.p
+            className="hidden sm:block text-white/40 text-sm leading-relaxed max-w-sm"
+            {...fade(0.14)}
+          >
             Ready to configure your dream build? Our engineers are standing by.
-          </p>
+          </motion.p>
 
-          {/* Contact info — desktop only to save mobile space */}
-          <div className="contact-fade hidden md:flex flex-col gap-4">
+          <motion.div className="hidden md:flex flex-col gap-4" {...fade(0.21)}>
             {contactInfo.map((item) => (
               <div key={item.label} className="flex items-center gap-4">
                 <div className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-orange-500 flex-shrink-0">
@@ -101,17 +100,20 @@ export default function ContactSection() {
                 </div>
               </div>
             ))}
-          </div>
+          </motion.div>
 
-          <div className="contact-fade hidden md:flex items-center gap-4 pt-2 border-t border-white/5">
+          <motion.div
+            className="hidden md:flex items-center gap-4 pt-2 border-t border-white/5"
+            {...fade(0.28)}
+          >
             <span className="text-white/15 text-xs uppercase tracking-widest">Response within 24h</span>
             <span className="h-px flex-1 bg-white/5" />
             <span className="text-orange-500/60 text-xs uppercase tracking-widest">Est. 1969</span>
-          </div>
+          </motion.div>
         </div>
 
-        {/* ── Right: Form ── */}
-        <div className="contact-fade">
+        {/* Right: Form */}
+        <motion.div {...fade(0.14)}>
           {submitted ? (
             <div className="flex flex-col items-center justify-center gap-4 py-8 text-center">
               <div className="w-12 h-12 rounded-full border border-orange-500/40 flex items-center justify-center">
@@ -122,7 +124,10 @@ export default function ContactSection() {
               <h3 className="font-display text-xl text-white uppercase">Message Sent</h3>
               <p className="text-white/40 text-sm max-w-xs">We&apos;ll be in touch within 24 hours.</p>
               <button
-                onClick={() => { setSubmitted(false); setForm({ name: "", email: "", phone: "", model: "", message: "" }); }}
+                onClick={() => {
+                  setSubmitted(false);
+                  setForm({ name: "", email: "", phone: "", model: "", message: "" });
+                }}
                 className="text-xs text-orange-500 hover:text-orange-400 transition-colors uppercase tracking-widest"
               >
                 Send another →
@@ -130,8 +135,6 @@ export default function ContactSection() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-2.5">
-
-              {/* Name + Email */}
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="flex flex-col gap-1">
                   <label className="text-[10px] text-white/30 uppercase tracking-[0.15em]">Name</label>
@@ -143,7 +146,6 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              {/* Model */}
               <div className="flex flex-col gap-1">
                 <label className="text-[10px] text-white/30 uppercase tracking-[0.15em]">Interested Model</label>
                 <select
@@ -159,7 +161,6 @@ export default function ContactSection() {
                 </select>
               </div>
 
-              {/* Message */}
               <div className="flex flex-col gap-1">
                 <label className="text-[10px] text-white/30 uppercase tracking-[0.15em]">Message</label>
                 <textarea
@@ -181,7 +182,7 @@ export default function ContactSection() {
               </p>
             </form>
           )}
-        </div>
+        </motion.div>
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-px bg-white/5" />

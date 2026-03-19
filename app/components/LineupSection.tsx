@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { motion } from "framer-motion";
+import { usePanelVisible } from "./ScrollStackSection";
 
 const cars = [
   {
@@ -32,23 +34,30 @@ const cars = [
 
 export default function LineupSection() {
   const [active, setActive] = useState(0);
+  const inView = usePanelVisible();
 
   const prev = () => setActive((a) => (a - 1 + cars.length) % cars.length);
   const next = () => setActive((a) => (a + 1) % cars.length);
 
   const car = cars[active];
 
+  const fade = (delay: number) => ({
+    initial: { opacity: 0, y: 20 },
+    animate: inView ? { opacity: 1, y: 0 } : {},
+    transition: { duration: 0.6, ease: "easeOut" as const, delay },
+  });
+
   return (
-    <section id="lineup" className="gsap-panel relative bg-black h-screen flex flex-col justify-center overflow-hidden">
+    <section id="lineup" className="relative bg-black h-screen flex flex-col justify-center overflow-hidden">
 
       {/* Heading */}
-      <div className="text-center mb-6 px-6">
+      <motion.div className="text-center mb-6 px-6" {...fade(0)}>
         <p className="text-orange-500 text-xs tracking-[0.3em] uppercase mb-1.5">01 — Our Fleet</p>
         <h2 className="font-display text-3xl md:text-5xl text-white uppercase">The Lineup</h2>
-      </div>
+      </motion.div>
 
       {/* Slider */}
-      <div className="relative mx-auto w-full max-w-7xl px-16">
+      <motion.div className="relative mx-auto w-full max-w-7xl px-16" {...fade(0.1)}>
 
         {/* Prev */}
         <button
@@ -87,15 +96,15 @@ export default function LineupSection() {
         </div>
 
         {/* Details — fade on change */}
-        <div className="pt-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <h3
             key={car.name}
-            className="font-display text-2xl md:text-3xl text-white uppercase animate-fade-in"
+            className="font-display text-xl sm:text-2xl md:text-3xl text-white uppercase animate-fade-in"
           >
             {car.name}
           </h3>
 
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
             <div className="text-center">
               <p className="text-orange-500 font-bold text-sm">{car.hp}</p>
               <p className="text-white/40 text-xs uppercase tracking-wider mt-0.5">Power</p>
@@ -108,12 +117,12 @@ export default function LineupSection() {
               <p className="text-orange-500 font-bold text-sm">{car.speed}</p>
               <p className="text-white/40 text-xs uppercase tracking-wider mt-0.5">0–60</p>
             </div>
-            <a
-              href="#contact"
-              className="text-xs px-5 py-2 border border-white/20 text-white hover:bg-orange-500 hover:border-orange-500 hover:text-black transition-all duration-300 font-semibold rounded-lg whitespace-nowrap"
+            <button
+              onClick={() => window.scrollTo({ top: 4 * window.innerHeight, behavior: "smooth" })}
+              className="text-xs px-3 sm:px-5 py-2 border border-white/20 text-white hover:bg-orange-500 hover:border-orange-500 hover:text-black transition-all duration-300 font-semibold rounded-lg whitespace-nowrap"
             >
               Configure →
-            </a>
+            </button>
           </div>
         </div>
 
@@ -124,7 +133,7 @@ export default function LineupSection() {
         >
           →
         </button>
-      </div>
+      </motion.div>
 
       {/* Dots */}
       <div className="flex justify-center gap-2 mt-6">

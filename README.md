@@ -8,7 +8,7 @@ A high-performance muscle car showcase built with Next.js, featuring immersive s
 
 ## Features
 
-- **Sticky Scroll Panels** — Each section slides over the previous using GSAP ScrollTrigger, creating a layered cinematic effect
+- **Sticky Scroll Panels** — Each section slides over the previous using Framer Motion, creating a layered cinematic effect
 - **Interactive 3D Model** — Real-time WebGL car model rendered with React Three Fiber & Three.js
 - **Animated Performance Stats** — Counting numbers and expanding progress bars triggered on scroll entry
 - **Masonry Gallery** — Three-column masonry image wall with hover reveals and staggered entrance animations
@@ -25,7 +25,7 @@ A high-performance muscle car showcase built with Next.js, featuring immersive s
 | [React 19](https://react.dev) | UI library |
 | [TypeScript](https://www.typescriptlang.org) | Type safety |
 | [Tailwind CSS v4](https://tailwindcss.com) | Utility-first styling |
-| [GSAP + ScrollTrigger](https://gsap.com) | Scroll animations & sticky panels |
+| [Framer Motion](https://www.framer.com/motion/) | Scroll animations & entrance effects |
 | [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) | 3D rendering in React |
 | [Three.js](https://threejs.org) | WebGL 3D engine |
 | [@react-three/drei](https://github.com/pmndrs/drei) | Three.js helpers & loaders |
@@ -82,19 +82,20 @@ npm run start
 drift-forge/
 ├── app/
 │   ├── components/
-│   │   ├── CarModel.tsx           # Three.js 3D car model
-│   │   ├── CarModelWrapper.tsx    # Client wrapper for 3D model
-│   │   ├── GSAPScrollInit.tsx     # Sticky panel scroll system
-│   │   ├── Navbar.tsx             # Fixed navigation bar
-│   │   ├── LineupSection.tsx      # Car carousel section
-│   │   ├── PerformanceSection.tsx # Animated stats section
-│   │   ├── GallerySection.tsx     # Masonry gallery section
-│   │   └── ContactSection.tsx     # Contact form section
-│   ├── globals.css                # Global styles & design tokens
-│   ├── layout.tsx                 # Root layout
-│   └── page.tsx                   # Main page composition
-├── public/                        # Static assets
-├── next.config.ts                 # Next.js configuration
+│   │   ├── CarModel.tsx            # Three.js 3D car model
+│   │   ├── CarModelWrapper.tsx     # Client wrapper for 3D model
+│   │   ├── ScrollStackSection.tsx  # Sticky panel scroll system (Framer Motion)
+│   │   ├── HeroSection.tsx         # Hero section with entrance animations
+│   │   ├── Navbar.tsx              # Fixed navigation bar
+│   │   ├── LineupSection.tsx       # Car carousel section
+│   │   ├── PerformanceSection.tsx  # Animated stats section
+│   │   ├── GallerySection.tsx      # Masonry gallery section
+│   │   └── ContactSection.tsx      # Contact form section
+│   ├── globals.css                 # Global styles & design tokens
+│   ├── layout.tsx                  # Root layout
+│   └── page.tsx                    # Main page composition
+├── public/                         # Static assets
+├── next.config.ts                  # Next.js configuration
 └── package.json
 ```
 
@@ -108,4 +109,3 @@ drift-forge/
 | Background | `#000000` (Black) |
 | Text primary | `#ffffff` |
 | Text muted | `white/40` |
-
